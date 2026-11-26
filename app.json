@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "PizzaFlow",
+    "slug": "pizza-flow",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
