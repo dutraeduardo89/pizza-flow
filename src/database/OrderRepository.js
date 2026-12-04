@@ -155,9 +155,9 @@ export function createOrderRepository(storage = globalThis.localStorage) {
   };
 }
 
-export function loadDraftCart(storage = globalThis.localStorage) {
+export async function loadDraftCart(storage = globalThis.localStorage) {
   try {
-    const raw = storage?.getItem(DRAFT_KEY);
+    const raw = await storage?.getItem(DRAFT_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
@@ -174,14 +174,14 @@ export function loadDraftCart(storage = globalThis.localStorage) {
   }
 }
 
-export function saveDraftCart(cart, storage = globalThis.localStorage) {
+export async function saveDraftCart(cart, storage = globalThis.localStorage) {
   try {
     if (!storage) return;
     if (!cart || !Object.keys(cart).length) {
-      storage.removeItem(DRAFT_KEY);
+      await storage.removeItem(DRAFT_KEY);
       return;
     }
-    storage.setItem(DRAFT_KEY, JSON.stringify(cart));
+    await storage.setItem(DRAFT_KEY, JSON.stringify(cart));
   } catch {
     // Ignore storage quota errors cleanly
   }
